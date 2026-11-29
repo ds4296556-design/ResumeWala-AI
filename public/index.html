@@ -157,6 +157,24 @@ button {
         padding: 12px;
     }
 }
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #preview, #preview * {
+        visibility: visible;
+    }
+
+    #preview {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+        box-shadow: none;
+    }
+}
 </style>
 </head>
 
@@ -187,6 +205,15 @@ Build your career with ResumeWala AI.
 
 <label>Phone</label>
 <input id="phone" placeholder="Enter phone number">
+<br><br>
+
+<label>Profile Photo</label>
+<input type="file" id="photo" accept="image/png, image/jpeg">
+
+<br><br>
+
+<label>Signature</label>
+<input type="file" id="signature" accept="image/png, image/jpeg">
 
 <h2>Professional Summary</h2>
 <textarea id="summary" placeholder="Write about yourself"></textarea>
@@ -259,7 +286,24 @@ function escapeHTML(value) {
         }[char];
     });
 }
+let photoData = "";
+let signatureData = "";
 
+document.getElementById("photo").addEventListener("change", function(e) {
+    const reader = new FileReader();
+    reader.onload = function() {
+        photoData = reader.result;
+    };
+    reader.readAsDataURL(e.target.files[0]);
+});
+
+document.getElementById("signature").addEventListener("change", function(e) {
+    const reader = new FileReader();
+    reader.onload = function() {
+        signatureData = reader.result;
+    };
+    reader.readAsDataURL(e.target.files[0]);
+});
 function generateResume() {
 
     const name = escapeHTML(document.getElementById("name").value);
@@ -285,6 +329,21 @@ function generateResume() {
 
         <h3>Work Experience</h3>
         <p>${experience}</p>
+        ${photoData ? `
+    <div style="margin-top:20px;">
+        <h3>Profile Photo</h3>
+        <img src="${photoData}" 
+        style="width:120px;height:140px;object-fit:cover;">
+    </div>
+` : ""}
+
+${signatureData ? `
+    <div style="margin-top:30px;">
+        <h3>Signature</h3>
+        <img src="${signatureData}" 
+        style="width:150px;height:70px;object-fit:contain;">
+    </div>
+` : ""}
 
         <button onclick="window.print()">Print / Save PDF</button>
     `;
