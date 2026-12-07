@@ -361,13 +361,587 @@
         }
 
         @media print {
-            html,
-            body {
-                margin: 0 !important;
-                padding: 0 !important;
-                background: #ffffff !important;
+            @media print {
+
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        background: white !important;
+    }
+
+    body > * {
+        display: none !important;
+    }
+
+    body > main {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    main > * {
+        display: none !important;
+    }
+
+    #preview {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #preview > * {
+        display: none !important;
+    }
+
+    #preview > .resume-paper {
+        display: block !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 8mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        page-break-after: auto !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .resume-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+}
+        }
+                /* TEMPLATE PREVIEW CARDS */
+
+        .template-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .template-card {
+            cursor: pointer;
+        }
+
+        .template-card input {
+            display: none;
+        }
+
+        .template-box {
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            background: white;
+            transition: 0.3s;
+            height: 100%;
+            min-height: 250px;
+        }
+
+        .template-box:hover {
+            border-color: #2563eb;
+            transform: translateY(-4px);
+        }
+
+        .template-card input:checked + .template-box {
+            border-color: #2563eb;
+            background: #eff6ff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+        }
+
+        .template-thumb {
+            width: 100%;
+            height: 165px;
+            background: #f8fafc;
+            border: 1px solid #dbe2ea;
+            border-radius: 5px;
+            margin: 0 auto 12px;
+            padding: 10px 9px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px #00000012;
+        }
+
+        .thumb-page {
+            width: 100%;
+            height: 100%;
+            background: white;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .thumb-name {
+            height: 8px;
+            width: 65%;
+            margin: 2px auto 5px;
+            background: #334155;
+            border-radius: 2px;
+        }
+
+        .thumb-line {
+            height: 4px;
+            background: #cbd5e1;
+            border-radius: 2px;
+            margin: 5px 0;
+        }
+
+        .thumb-line.short {
+            width: 60%;
+        }
+
+        .thumb-section {
+            height: 5px;
+            width: 45%;
+            background: #64748b;
+            margin: 9px 0 5px;
+            border-radius: 2px;
+        }
+
+        .thumb-classic .thumb-page {
+            border-top: 5px solid #2563eb;
+        }
+
+        .thumb-classic .thumb-name {
+            margin-top: 9px;
+        }
+
+        .thumb-two {
+            padding: 0;
+            display: block;
+        }
+
+        .thumb-two .thumb-top {
+            height: 30%;
+            background: #b89474;
+        }
+
+        .thumb-two .thumb-columns {
+            display: flex;
+            height: 70%;
+        }
+
+        .thumb-two .thumb-side {
+            width: 35%;
+            background: #f5f0eb;
+            padding: 5px;
+        }
+
+        .thumb-two .thumb-main {
+            flex: 1;
+            padding: 5px;
+        }
+
+        .thumb-modern .thumb-page {
+            border-top: 7px solid #2563eb;
+        }
+
+        .thumb-modern .thumb-name {
+            width: 80%;
+            margin: 10px 0 7px;
+            height: 10px;
+        }
+
+        .thumb-minimal .thumb-page {
+            padding: 13px;
+        }
+
+        .thumb-minimal .thumb-name {
+            margin: 3px 0 8px;
+            width: 70%;
+        }
+
+        .thumb-creative {
+            padding: 0;
+        }
+
+        .thumb-creative .thumb-page {
+            padding: 0;
+        }
+
+        .thumb-creative .thumb-top {
+            background: #172554;
+            height: 42%;
+            padding: 10px;
+        }
+
+        .thumb-creative .thumb-top .thumb-name {
+            background: white;
+            margin: 8px 0;
+        }
+
+        .thumb-creative .thumb-body {
+            padding: 8px;
+        }
+
+        /* SAMPLE TEXT INSIDE TEMPLATE PREVIEWS */
+
+        .thumb-caption {
+            font-size: 7px;
+            font-weight: 800;
+            color: #334155;
+            text-align: center;
+            margin: 2px 0 3px;
+            letter-spacing: .3px;
+        }
+
+        .thumb-contact {
+            font-size: 4.5px;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .thumb-left {
+            text-align: left;
+        }
+
+        .thumb-label {
+            font-size: 5px;
+            font-weight: 800;
+            color: #475569;
+            margin: 5px 0 2px;
+            letter-spacing: .35px;
+        }
+
+        .thumb-mini-name {
+            color: #fff;
+            font-size: 7px;
+            font-weight: 800;
+            padding: 7px 7px 1px;
+            letter-spacing: .3px;
+        }
+
+        .thumb-mini-role {
+            color: #f1f5f9;
+            font-size: 4.5px;
+            padding: 0 7px 6px;
+            letter-spacing: .5px;
+        }
+
+        .thumb-mini-heading {
+            font-size: 5px;
+            font-weight: 800;
+            color: #475569;
+            margin: 4px 0 3px;
+        }
+
+        .thumb-mini-copy {
+            font-size: 4.5px;
+            line-height: 1.5;
+            color: #64748b;
+        }
+
+        .thumb-creative .thumb-mini-name {
+            padding-top: 10px;
+        }
+
+        .template-box h3 {
+            margin: 5px 0;
+        }
+
+        .template-box p {
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .template-box span {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* RESUME TEMPLATE LAYOUTS */
+
+        .resume-paper {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px;
+            background: #fff;
+            color: #222;
+            border: 1px solid #e2e8f0;
+            overflow-wrap: anywhere;
+            font-family: Arial, sans-serif;
+        }
+
+        .resume-paper h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+
+        .resume-paper h2,
+        .resume-paper h3 {
+            break-after: avoid;
+        }
+
+        .resume-paper p,
+        .resume-paper li {
+            white-space: pre-line;
+            line-height: 1.55;
+        }
+
+        .resume-paper section {
+            margin: 22px 0;
+        }
+
+        .resume-paper section h2 {
+            font-size: 16px;
+            color: #2563eb;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 7px;
+            text-transform: uppercase;
+        }
+
+        .resume-photo {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .resume-initials {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #eee4da;
+            color: #654d3a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .resume-signature {
+            margin-top: 24px;
+        }
+
+        .resume-signature img {
+            width: 150px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        .resume-actions {
+            margin-top: 25px;
+        }
+
+        .classic-heading {
+            text-align: center;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 18px;
+        }
+
+        .classic-heading .resume-photo {
+            display: block;
+            margin: 0 auto 12px;
+        }
+
+        .classic-heading p {
+            color: #475569;
+        }
+
+        .rw-two-column {
+            padding: 0;
+            display: grid;
+            grid-template-columns: 34% 66%;
+        }
+
+        .rw-two-column .rw-header {
+            grid-column: 1 / -1;
+            background: #b89474;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 22px 28px;
+        }
+
+        .rw-two-column .rw-header h1 {
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .rw-two-column .rw-sidebar {
+            background: #f5f0eb;
+            padding: 24px 18px;
+            min-width: 0;
+        }
+
+        .rw-two-column .rw-content {
+            padding: 25px;
+            min-width: 0;
+        }
+
+        .rw-two-column h3 {
+            color: #70533c;
+            border-bottom: 1px solid #c8b29e;
+            padding-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .rw-two-column p,
+        .rw-two-column li {
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .modern-resume header {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .modern-resume header p {
+            color: #475569;
+        }
+
+        .modern-accent {
+            height: 8px;
+            background: linear-gradient(90deg,#2563eb,#06b6d4);
+            margin-top: 20px;
+        }
+
+        .minimal-resume {
+            max-width: 760px;
+            padding: 42px;
+        }
+
+        .minimal-resume header {
+            border-bottom: 1px solid #222;
+            padding-bottom: 18px;
+        }
+
+        .minimal-resume section h2 {
+            color: #222;
+            border-bottom: 1px solid #999;
+        }
+
+        .creative-resume {
+            padding: 0;
+        }
+
+        .creative-resume header {
+            background: #172554;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 30px;
+        }
+
+        .creative-resume header p {
+            color: #e2e8f0;
+        }
+
+        .creative-resume header h1 {
+            color: white;
+        }
+
+        .creative-body {
+            padding: 8px 30px 30px;
+        }
+
+        /* TEMPLATE FIRST HOME PAGE */
+
+        #detailsForm[hidden],
+        #preview[hidden] {
+            display: none !important;
+        }
+
+        .template-intro {
+            text-align: center;
+            color: #64748b;
+            margin: 8px auto 24px;
+        }
+
+        .template-choice-actions {
+            text-align: center;
+            margin: 22px 0 5px;
+        }
+
+        .template-choice-actions button {
+            min-width: 190px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .selected-template-note {
+            color: #2563eb;
+            font-weight: 700;
+            margin: 0 0 12px;
+        }
+
+        .form-top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .back-template-button {
+            background: #64748b;
+        }
+
+        .back-template-button:hover {
+            background: #475569;
+        }
+
+        @media (max-width: 650px) {
+            .template-selection {
+                grid-template-columns: repeat(2,minmax(0,1fr));
             }
 
+            .resume-paper {
+                padding: 18px;
+            }
+
+            .rw-two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .rw-two-column .rw-header {
+                padding: 16px;
+                gap: 12px;
+            }
+
+            .rw-two-column .rw-sidebar,
+            .rw-two-column .rw-content {
+                padding: 18px;
+            }
+
+            .modern-resume header,
+            .creative-resume header {
+                gap: 12px;
+                padding: 18px;
+            }
+
+            .resume-paper h1 {
+                font-size: 23px;
+            }
+
+            .template-box {
+                min-height: 225px;
+                padding: 9px;
+            }
+
+            .template-thumb {
+                height: 135px;
+            }
+        }
+
+        @media print {
             body * {
                 visibility: hidden !important;
             }
@@ -382,35 +956,104 @@
                 left: 0;
                 top: 0;
                 width: 100%;
-                max-width: none;
                 margin: 0;
                 padding: 0;
-                background: #ffffff;
-                border-radius: 0;
+                border: 0;
                 box-shadow: none;
+            }
+
+            #preview > h2,
+            #preview > .preview-placeholder {
+                display: none !important;
             }
 
             .no-print {
                 display: none !important;
             }
 
-            .rw-two-column {
-                max-width: none;
+            .resume-paper {
                 width: 100%;
+                max-width: none;
+                margin: 0;
+                border: 0;
+                box-shadow: none;
+            }
+
+            .rw-two-column {
                 grid-template-columns: 34% 66% !important;
-                border: none;
+            }
+
+            .rw-two-column .rw-header,
+            .rw-two-column .rw-sidebar,
+            .creative-resume header {
                 print-color-adjust: exact;
                 -webkit-print-color-adjust: exact;
             }
 
-            .rw-two-column .rw-header,
-            .rw-two-column .rw-sidebar {
-                print-color-adjust: exact;
-                -webkit-print-color-adjust: exact;
+            .resume-paper section,
+            .resume-signature {
+                break-inside: avoid;
             }
         }
+        @page {
+    size: A4;
+    margin: 10mm;
+}
+
+@media print {
+
+    html, body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #preview,
+    #preview * {
+        visibility: visible !important;
+    }
+
+    #preview {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    #preview > h2,
+    #preview > .preview-placeholder,
+    #preview > .preview-actions {
+        display: none !important;
+    }
+
+    .resume-paper {
+        width: 100% !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 8mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+    }
+
+    .resume-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+}
     </style>
-</head>
+    </head>
 
 <body>
 
@@ -421,85 +1064,495 @@
 
     <main class="container">
 
-        <h1 class="page-title">Create Your Professional Resume</h1>
+        <!-- HOME PAGE: TEMPLATE SELECTION -->
 
-        <p style="text-align:center;color:#64748b;">
-            Build your career with ResumeWala AI.
-        </p>
+        <section id="templateHome">
 
-        <section class="form-box">
+            <h1 class="page-title">Choose Your Resume Template</h1>
+
+            <p class="template-intro">
+                Select a professional design to create your perfect resume.
+            </p>
+
+            <div class="template-selection">
+
+                <!-- TEMPLATE 1: CLASSIC -->
+
+                <label class="template-card">
+                    <input type="radio" name="resumeTemplate" value="classic">
+
+                    <div class="template-box">
+
+                        <div class="template-thumb thumb-classic">
+                            <div class="thumb-page">
+
+                                <div class="thumb-name"></div>
+
+                                <div class="thumb-caption">
+                                    ALEX JOHNSON
+                                </div>
+
+                                <div class="thumb-contact">
+                                    alex@email.com | 9876543210
+                                </div>
+
+                                <div class="thumb-section">PROFILE</div>
+                                <div class="thumb-line"></div>
+                                <div class="thumb-line short"></div>
+
+                                <div class="thumb-section">EXPERIENCE</div>
+                                <div class="thumb-line"></div>
+                                <div class="thumb-line"></div>
+
+                                <div class="thumb-section">EDUCATION</div>
+                                <div class="thumb-line"></div>
+
+                                <div class="thumb-section">SKILLS</div>
+                                <div class="thumb-line short"></div>
+
+                            </div>
+                        </div>
+
+                        <h3>Template 1</h3>
+                        <p>Classic</p>
+                        <span>Simple & Professional</span>
+
+                    </div>
+                </label>
+
+
+                <!-- TEMPLATE 2: TWO COLUMN -->
+
+                <label class="template-card">
+                    <input type="radio" name="resumeTemplate" value="two-column">
+
+                    <div class="template-box">
+
+                        <div class="template-thumb">
+                            <div class="thumb-page thumb-two">
+
+                                <div class="thumb-top">
+                                    <div class="thumb-mini-name">
+                                        ALEX JOHNSON
+                                    </div>
+                                    <div class="thumb-mini-role">
+                                        PROFESSIONAL RESUME
+                                    </div>
+                                </div>
+
+                                <div class="thumb-columns">
+
+                                    <div class="thumb-side">
+                                        <div class="thumb-mini-heading">CONTACT</div>
+                                        <div class="thumb-mini-copy">
+                                            Email<br>Phone
+                                        </div>
+
+                                        <div class="thumb-mini-heading">SKILLS</div>
+                                        <div class="thumb-mini-copy">
+                                            Communication<br>
+                                            Teamwork<br>
+                                            Management
+                                        </div>
+                                    </div>
+
+                                    <div class="thumb-main">
+                                        <div class="thumb-mini-heading">PROFILE</div>
+                                        <div class="thumb-mini-copy">
+                                            Motivated professional with experience.
+                                        </div>
+
+                                        <div class="thumb-mini-heading">EXPERIENCE</div>
+                                        <div class="thumb-mini-copy">
+                                            Company name<br>
+                                            Job description
+                                        </div>
+
+                                        <div class="thumb-mini-heading">EDUCATION</div>
+                                        <div class="thumb-mini-copy">
+                                            University degree
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>Template 2</h3>
+                        <p>Professional</p>
+                        <span>Modern Two Column Design</span>
+
+                    </div>
+                </label>
+
+
+                <!-- TEMPLATE 3: MODERN -->
+
+                <label class="template-card">
+                    <input type="radio" name="resumeTemplate" value="modern">
+
+                    <div class="template-box">
+
+                        <div class="template-thumb thumb-modern">
+                            <div class="thumb-page">
+
+                                <div class="thumb-name"></div>
+
+                                <div class="thumb-caption thumb-left">
+                                    ALEX JOHNSON
+                                </div>
+
+                                <div class="thumb-contact thumb-left">
+                                    alex@email.com | 9876543210
+                                </div>
+
+                                <div class="thumb-section">ABOUT ME</div>
+                                <div class="thumb-line"></div>
+                                <div class="thumb-line short"></div>
+
+                                <div class="thumb-section">WORK EXPERIENCE</div>
+                                <div class="thumb-line"></div>
+                                <div class="thumb-line"></div>
+
+                                <div class="thumb-section">EDUCATION</div>
+                                <div class="thumb-line"></div>
+
+                                <div class="thumb-section">SKILLS</div>
+                                <div class="thumb-line short"></div>
+
+                            </div>
+                        </div>
+
+                        <h3>Template 3</h3>
+                        <p>Modern</p>
+                        <span>Attractive Blue Design</span>
+
+                    </div>
+                </label>
+
+
+                <!-- TEMPLATE 4: MINIMAL -->
+
+                <label class="template-card">
+                    <input type="radio" name="resumeTemplate" value="minimal">
+
+                    <div class="template-box">
+
+                        <div class="template-thumb thumb-minimal">
+                            <div class="thumb-page">
+
+                                <div class="thumb-name"></div>
+
+                                <div class="thumb-caption thumb-left">
+                                    ALEX JOHNSON
+                                </div>
+
+                                <div class="thumb-contact thumb-left">
+                                    alex@email.com | 9876543210
+                                </div>
+
+                                <div class="thumb-section">PROFILE</div>
+                                <div class="thumb-line"></div>
+                                <div class="thumb-line short"></div>
+
+                                <div class="thumb-section">EXPERIENCE</div>
+                                <div class="thumb-line"></div>
+                                <div class="thumb-line"></div>
+
+                                <div class="thumb-section">EDUCATION</div>
+                                <div class="thumb-line"></div>
+
+                                <div class="thumb-section">LANGUAGES</div>
+                                <div class="thumb-line short"></div>
+
+                            </div>
+                        </div>
+
+                        <h3>Template 4</h3>
+                        <p>Minimal</p>
+                        <span>Clean & Elegant</span>
+
+                    </div>
+                </label>
+
+
+                <!-- TEMPLATE 5: CREATIVE -->
+
+                <label class="template-card">
+                    <input type="radio" name="resumeTemplate" value="creative">
+
+                    <div class="template-box">
+
+                        <div class="template-thumb thumb-creative">
+
+                            <div class="thumb-page">
+
+                                <div class="thumb-top">
+
+                                    <div class="thumb-mini-name">
+                                        ALEX JOHNSON
+                                    </div>
+
+                                    <div class="thumb-mini-role">
+                                        CREATIVE PROFESSIONAL
+                                    </div>
+
+                                </div>
+
+                                <div class="thumb-body">
+
+                                    <div class="thumb-mini-heading">PROFILE</div>
+                                    <div class="thumb-mini-copy">
+                                        Creative and motivated professional.
+                                    </div>
+
+                                    <div class="thumb-mini-heading">EXPERIENCE</div>
+                                    <div class="thumb-mini-copy">
+                                        Professional work experience.
+                                    </div>
+
+                                    <div class="thumb-mini-heading">EDUCATION</div>
+                                    <div class="thumb-mini-copy">
+                                        Education details.
+                                    </div>
+
+                                    <div class="thumb-mini-heading">SKILLS</div>
+                                    <div class="thumb-mini-copy">
+                                        Communication, Creativity.
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <h3>Template 5</h3>
+                        <p>Creative</p>
+                        <span>Stylish & Unique</span>
+
+                    </div>
+                </label>
+
+            </div>
+
+            <div class="template-choice-actions">
+
+                <p id="templateSelectionMessage" class="selected-template-note">
+                    Please select a template first.
+                </p>
+
+                <button
+                    type="button"
+                    id="fillTemplateButton"
+                    onclick="openResumeForm()"
+                    disabled
+                    style="opacity:0.5;cursor:not-allowed;"
+                >
+                    Fill This Template →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESUME DETAILS FORM -->
+
+        <section class="form-box" id="detailsForm" hidden>
+
+            <div class="form-top-actions">
+
+                <h2>Enter Your Details</h2>
+
+                <button
+                    type="button"
+                    class="back-template-button"
+                    onclick="backToTemplates()"
+                >
+                    ← Change Template
+                </button>
+
+            </div>
+
+            <p id="selectedTemplateName" class="selected-template-note"></p>
+
 
             <h2>Personal Details</h2>
 
-            <label for="name">Full Name</label>
-            <input id="name" type="text" placeholder="Enter your full name">
+            <label for="name">Full Name *</label>
 
-            <label for="email">Email</label>
-            <input id="email" type="email" placeholder="Enter email">
+            <input
+                id="name"
+                type="text"
+                placeholder="Enter your full name"
+                required
+            >
 
-            <label for="phone">Phone</label>
-            <input id="phone" type="tel" placeholder="Enter phone number">
 
-            <label for="photo">Profile Photo</label>
-            <input type="file" id="photo" accept="image/png, image/jpeg, image/webp">
+            <label for="email">Email *</label>
 
-            <label for="signature">Signature</label>
-            <input type="file" id="signature" accept="image/png, image/jpeg, image/webp">
+            <input
+                id="email"
+                type="email"
+                placeholder="Enter your email address"
+                required
+            >
+
+
+            <label for="phone">Phone Number *</label>
+
+            <input
+                id="phone"
+                type="tel"
+                placeholder="Enter 10 digit phone number"
+                maxlength="10"
+                minlength="10"
+                pattern="[0-9]{10}"
+                inputmode="numeric"
+                required
+                title="Please enter exactly 10 digits"
+            >
+
+
+            <label for="photo">Profile Photo (Optional)</label>
+
+            <input
+                type="file"
+                id="photo"
+                accept="image/png,image/jpeg,image/webp"
+            >
+
+            <small>
+                You can create your resume without uploading a photo.
+            </small>
+
 
             <h2>Professional Summary</h2>
-            <textarea id="summary" placeholder="Write about yourself"></textarea>
+
+            <textarea
+                id="summary"
+                placeholder="Write a short introduction about yourself"
+            ></textarea>
+
 
             <h2>Education</h2>
-            <textarea id="education" placeholder="Your education"></textarea>
+
+            <textarea
+                id="education"
+                placeholder="Enter your education details"
+            ></textarea>
+
 
             <h2>Skills</h2>
-            <textarea id="skills" placeholder="Enter skills separated by commas or new lines"></textarea>
+
+            <textarea
+                id="skills"
+                placeholder="Enter skills separated by commas or new lines"
+            ></textarea>
+
 
             <h2>Work Experience</h2>
-            <textarea id="experience" placeholder="Your experience"></textarea>
 
-            <label for="templateStyle">Choose Resume Template</label>
+            <textarea
+                id="experience"
+                placeholder="Enter your work experience. Freshers can write Fresher."
+            ></textarea>
 
-            <select id="templateStyle">
-                <option value="classic">Template 1 - Classic</option>
-                <option value="two-column">Template 2 - Professional Two-Column</option>
-            </select>
 
-            <button type="button" onclick="generateResume()">
+            <h2>Languages Known</h2>
+
+            <textarea
+                id="languages"
+                placeholder="Example: Hindi, English"
+            ></textarea>
+
+
+            <h2>Signature (Optional)</h2>
+
+            <input
+                type="file"
+                id="signature"
+                accept="image/png,image/jpeg,image/webp"
+            >
+
+            <small>
+                Signature is optional. You can leave it blank.
+            </small>
+
+
+            <br><br>
+
+            <button
+                type="button"
+                onclick="generateResume()"
+            >
                 Generate My Resume
             </button>
 
         </section>
 
-        <section class="preview" id="preview" aria-live="polite">
+
+        <!-- RESUME PREVIEW -->
+
+        <section
+            class="preview"
+            id="preview"
+            aria-live="polite"
+            hidden
+        >
             <h2>Resume Preview</h2>
-            <p class="preview-placeholder">Your resume will appear here.</p>
+
+            <p class="preview-placeholder">
+                Your resume will appear here.
+            </p>
+
         </section>
 
     </main>
 
+
     <!-- AI ASSISTANT -->
 
-    <button class="chat-button no-print" type="button" onclick="toggleChat()">
+    <button
+        class="chat-button no-print"
+        type="button"
+        onclick="toggleChat()"
+    >
         🤖 AI Help
     </button>
+
 
     <div class="chat-box no-print" id="chatBox">
 
         <div class="chat-header">
+
             <span>ResumeWala AI Assistant</span>
 
-            <button class="chat-close-button" type="button" onclick="toggleChat()">
+            <button
+                class="chat-close-button"
+                type="button"
+                onclick="toggleChat()"
+            >
                 X
             </button>
+
         </div>
 
-        <div class="chat-messages" id="chatMessages" aria-live="polite">
+
+        <div
+            class="chat-messages"
+            id="chatMessages"
+            aria-live="polite"
+        >
+
             <div class="message bot-message">
                 Hello! 👋 Welcome to ResumeWala AI.
                 How can I help you create your resume?
             </div>
+
         </div>
+
 
         <div class="chat-input">
 
@@ -510,352 +1563,847 @@
                 onkeydown="if(event.key === 'Enter') sendMessage()"
             >
 
-            <button type="button" onclick="sendMessage()">Send</button>
+            <button
+                type="button"
+                onclick="sendMessage()"
+            >
+                Send
+            </button>
 
         </div>
+
     </div>
+
+
+    <!-- FOOTER -->
 
     <footer>
 
         <h3>ResumeWala AI</h3>
+
         <p>Your Smart Resume Building Assistant</p>
 
         <div style="margin:15px;">
+
             <a href="/about.html">About Us</a>
+
             <a href="/privacy.html">Privacy Policy</a>
+
             <a href="/contact.html">Contact Us</a>
+
         </div>
 
         <p>© 2026 ResumeWala AI. All Rights Reserved.</p>
 
     </footer>
-
     <script>
 
-        function escapeHTML(value) {
-            return String(value).replace(/[&<>"']/g, function (char) {
-                return {
-                    "&": "&amp;",
-                    "<": "&lt;",
-                    ">": "&gt;",
-                    '"': "&quot;",
-                    "'": "&#39;"
-                }[char];
-            });
-        }
+/* =====================================
+   RESUMEWALA AI - MAIN JAVASCRIPT
+===================================== */
 
-        let photoData = "";
-        let signatureData = "";
 
-        function readImageFile(input, onLoaded) {
+/* HTML SECURITY */
 
-            const file = input.files && input.files[0];
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
 
-            if (!file) {
-                onLoaded("");
-                return;
-            }
 
-            if (!file.type.startsWith("image/")) {
-                alert("Please select an image file.");
-                input.value = "";
-                onLoaded("");
-                return;
-            }
+/* SELECTED TEMPLATE */
 
-            const maxSize = 3 * 1024 * 1024;
+let selectedTemplate = "";
 
-            if (file.size > maxSize) {
-                alert("Please choose an image smaller than 3 MB.");
-                input.value = "";
-                onLoaded("");
-                return;
-            }
+document.querySelectorAll('input[name="resumeTemplate"]').forEach(function(input) {
 
-            const reader = new FileReader();
+    input.addEventListener("change", function() {
 
-            reader.onload = function () {
-                onLoaded(String(reader.result || ""));
-            };
+        selectedTemplate = this.value;
 
-            reader.onerror = function () {
-                alert("The image could not be read. Please try another image.");
-                onLoaded("");
-            };
+        const button = document.getElementById("fillTemplateButton");
+        const message = document.getElementById("templateSelectionMessage");
 
-            reader.readAsDataURL(file);
-        }
+        button.disabled = false;
+        button.style.opacity = "1";
+        button.style.cursor = "pointer";
 
-        document.getElementById("photo").addEventListener("change", function (event) {
-            readImageFile(event.target, function (result) {
-                photoData = result;
-            });
-        });
+        const names = {
+            "classic": "Classic",
+            "two-column": "Professional Two Column",
+            "modern": "Modern",
+            "minimal": "Minimal",
+            "creative": "Creative"
+        };
 
-        document.getElementById("signature").addEventListener("change", function (event) {
-            readImageFile(event.target, function (result) {
-                signatureData = result;
-            });
-        });
+        message.textContent = names[selectedTemplate] + " template selected.";
 
-        function generateResume() {
+    });
 
-            const nameRaw = document.getElementById("name").value.trim();
-            const name = escapeHTML(nameRaw);
-            const email = escapeHTML(document.getElementById("email").value.trim());
-            const phone = escapeHTML(document.getElementById("phone").value.trim());
-            const summary = escapeHTML(document.getElementById("summary").value.trim());
-            const education = escapeHTML(document.getElementById("education").value.trim());
-            const experience = escapeHTML(document.getElementById("experience").value.trim());
+});
 
-            const skillsRaw = document.getElementById("skills").value.trim();
-            const safeSkillsText = escapeHTML(skillsRaw);
 
-            const skillItems = skillsRaw
-                .split(/[\n,]+/)
-                .map(function (skill) {
-                    return escapeHTML(skill.trim());
-                })
-                .filter(Boolean);
+/* OPEN RESUME FORM */
 
-            const templateSelect = document.getElementById("templateStyle");
-            const template = templateSelect ? templateSelect.value : "classic";
+function openResumeForm() {
 
-            const preview = document.getElementById("preview");
+    const selected = document.querySelector(
+        'input[name="resumeTemplate"]:checked'
+    );
 
-            if (!preview) {
-                console.error("Resume preview container was not found.");
-                return;
-            }
+    if (!selected) {
+        alert("Please select a resume template first.");
+        return;
+    }
 
-            /* TEMPLATE 1: CLASSIC */
+    selectedTemplate = selected.value;
 
-            if (template === "classic") {
+    document.getElementById("templateHome").hidden = true;
 
-                preview.innerHTML = `
+    document.getElementById("detailsForm").hidden = false;
 
-                    <div class="classic-resume">
+    document.getElementById("preview").hidden = true;
 
-                        <h2>${name || "Your Name"}</h2>
+    const names = {
+        "classic": "Classic",
+        "two-column": "Professional Two Column",
+        "modern": "Modern",
+        "minimal": "Minimal",
+        "creative": "Creative"
+    };
 
-                        <p>${email}${email && phone ? " | " : ""}${phone}</p>
+    document.getElementById("selectedTemplateName").textContent =
+        "Selected Template: " + names[selectedTemplate];
 
-                        <h3>Professional Summary</h3>
-                        <p style="white-space:pre-line;">${summary}</p>
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
-                        <h3>Education</h3>
-                        <p style="white-space:pre-line;">${education}</p>
+}
 
-                        <h3>Skills</h3>
-                        <p style="white-space:pre-line;">${safeSkillsText}</p>
 
-                        <h3>Work Experience</h3>
-                        <p style="white-space:pre-line;">${experience}</p>
+/* BACK TO TEMPLATES */
 
-                        ${photoData ? `
-                            <h3>Profile Photo</h3>
-                            <img
-                                src="${photoData}"
-                                alt="Profile photo"
-                                style="width:120px;height:140px;object-fit:cover;"
-                            >
-                        ` : ""}
+function backToTemplates() {
 
-                        ${signatureData ? `
-                            <h3>Signature</h3>
-                            <img
-                                src="${signatureData}"
-                                alt="Signature"
-                                style="width:150px;height:70px;object-fit:contain;"
-                            >
-                        ` : ""}
+    document.getElementById("detailsForm").hidden = true;
 
-                        <div class="no-print">
-                            <button type="button" onclick="window.print()">
-                                Print / Save PDF
-                            </button>
-                        </div>
+    document.getElementById("preview").hidden = true;
 
+    document.getElementById("templateHome").hidden = false;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* PHOTO AND SIGNATURE */
+
+let photoData = "";
+let signatureData = "";
+
+
+function readImageFile(input, callback) {
+
+    const file = input.files[0];
+
+    if (!file) {
+        callback("");
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        input.value = "";
+        callback("");
+        return;
+    }
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please upload JPG, PNG or WEBP image.");
+        input.value = "";
+        callback("");
+        return;
+    }
+
+    if (file.size > 3 * 1024 * 1024) {
+        alert("Image size should be less than 3 MB.");
+        input.value = "";
+        callback("");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        callback(event.target.result);
+    };
+
+    reader.onerror = function() {
+        alert("Unable to read image. Please try again.");
+        input.value = "";
+        callback("");
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+
+document.getElementById("photo").addEventListener("change", function() {
+
+    readImageFile(this, function(data) {
+        photoData = data;
+    });
+
+});
+
+
+document.getElementById("signature").addEventListener("change", function() {
+
+    readImageFile(this, function(data) {
+        signatureData = data;
+    });
+
+});
+
+
+/* RESUME SECTION HELPER */
+
+function makeSection(title, content) {
+
+    if (!content || !content.trim()) {
+        return "";
+    }
+
+    return `
+        <section class="resume-section">
+
+            <h3>${escapeHTML(title)}</h3>
+
+            <div class="resume-section-content">
+                ${escapeHTML(content).replace(/\n/g, "<br>")}
+            </div>
+
+        </section>
+    `;
+
+}
+
+
+/* SKILLS AND LANGUAGES */
+
+function makeListSection(title, value) {
+
+    if (!value.trim()) {
+        return "";
+    }
+
+    const items = value
+        .split(/[\n,]+/)
+        .map(item => item.trim())
+        .filter(Boolean);
+
+    if (items.length === 0) {
+        return "";
+    }
+
+    return `
+        <section class="resume-section">
+
+            <h3>${escapeHTML(title)}</h3>
+
+            <ul>
+                ${items.map(item => `<li>${escapeHTML(item)}</li>`).join("")}
+            </ul>
+
+        </section>
+    `;
+
+}
+
+
+/* PHOTO */
+
+function getProfilePhoto(initials) {
+
+    if (photoData) {
+
+        return `
+            <img
+                src="${photoData}"
+                class="resume-profile-photo"
+                alt="Profile Photo"
+            >
+        `;
+
+    }
+
+    return `
+        <div class="resume-initials">
+            ${escapeHTML(initials)}
+        </div>
+    `;
+
+}
+
+
+/* SIGNATURE */
+
+function getSignature() {
+
+    if (!signatureData) {
+        return "";
+    }
+
+    return `
+        <div class="resume-signature">
+
+            <img
+                src="${signatureData}"
+                alt="Signature"
+            >
+
+            <p>Signature</p>
+
+        </div>
+    `;
+
+}
+
+
+/* CONTACT DETAILS */
+
+function getContact(email, phone) {
+
+    return `
+        <div class="resume-contact">
+
+            <span>${email}</span>
+
+            <span>${phone}</span>
+
+        </div>
+    `;
+
+}
+
+
+/* GENERATE RESUME */
+
+function generateResume() {
+
+    const nameRaw = document.getElementById("name").value.trim();
+
+    const emailRaw = document.getElementById("email").value.trim();
+
+    const phoneRaw = document.getElementById("phone").value.trim();
+
+    const emailInput = document.getElementById("email");
+
+    const phoneInput = document.getElementById("phone");
+
+
+    /* VALIDATION */
+
+    if (!nameRaw) {
+        alert("Please enter your full name.");
+        document.getElementById("name").focus();
+        return;
+    }
+
+    if (!emailInput.checkValidity()) {
+        alert("Please enter a valid email address.");
+        emailInput.focus();
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phoneRaw)) {
+        alert("Please enter exactly 10 digits in your phone number.");
+        phoneInput.focus();
+        return;
+    }
+
+
+    /* GET FORM DATA */
+
+    const name = escapeHTML(nameRaw);
+
+    const email = escapeHTML(emailRaw);
+
+    const phone = escapeHTML(phoneRaw);
+
+    const summary = document.getElementById("summary").value.trim();
+
+    const education = document.getElementById("education").value.trim();
+
+    const skills = document.getElementById("skills").value.trim();
+
+    const experience = document.getElementById("experience").value.trim();
+
+    const languages = document.getElementById("languages").value.trim();
+
+
+    /* INITIALS */
+
+    const initials = nameRaw
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(word => word.charAt(0).toUpperCase())
+        .join("");
+
+
+    /* COMMON SECTIONS */
+
+    const summaryHTML = makeSection("PROFILE", summary);
+
+    const educationHTML = makeSection("EDUCATION", education);
+
+    const experienceHTML = makeSection("WORK EXPERIENCE", experience);
+
+    const skillsHTML = makeListSection("SKILLS", skills);
+
+    const languagesHTML = makeListSection("LANGUAGES KNOWN", languages);
+
+    const photoHTML = getProfilePhoto(initials);
+
+    const signatureHTML = getSignature();
+
+    const contactHTML = getContact(email, phone);
+
+
+    /* TEMPLATE DESIGNS */
+
+    let resumeHTML = "";
+
+
+    /* TEMPLATE 1 - CLASSIC */
+
+    if (selectedTemplate === "classic") {
+
+        resumeHTML = `
+
+            <div class="resume-paper classic-resume">
+
+                <div class="classic-header">
+
+                    ${photoHTML}
+
+                    <h1>${name}</h1>
+
+                    ${contactHTML}
+
+                </div>
+
+                <div class="classic-content">
+
+                    ${summaryHTML}
+
+                    ${educationHTML}
+
+                    ${experienceHTML}
+
+                    ${skillsHTML}
+
+                    ${languagesHTML}
+
+                    ${signatureHTML}
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* TEMPLATE 2 - PROFESSIONAL TWO COLUMN */
+
+    else if (selectedTemplate === "two-column") {
+
+        resumeHTML = `
+
+            <div class="resume-paper rw-two-column">
+
+                <div class="two-column-header">
+
+                    ${photoHTML}
+
+                    <div>
+                        <h1>${name}</h1>
+                        ${contactHTML}
                     </div>
-                `;
 
-                return;
-            }
+                </div>
 
-            /* TEMPLATE 2: PROFESSIONAL TWO COLUMN */
+                <div class="two-column-layout">
 
-            const initials = nameRaw
-                .split(/\s+/)
-                .filter(Boolean)
-                .map(function (part) {
-                    return part.charAt(0);
-                })
-                .join("")
-                .slice(0, 2) || "RW";
-
-            const contactHTML = [
-                email ? `<p>${email}</p>` : "",
-                phone ? `<p>${phone}</p>` : ""
-            ].filter(Boolean).join("");
-
-            const skillsHTML = skillItems.length
-                ? `<ul>${skillItems.map(function (skill) {
-                    return `<li>${skill}</li>`;
-                }).join("")}</ul>`
-                : "<p>Add your skills here.</p>";
-
-            preview.innerHTML = `
-
-                <div class="rw-two-column">
-
-                    <div class="rw-header">
-
-                        ${photoData
-                            ? `<img class="rw-photo" src="${photoData}" alt="Profile photo">`
-                            : `<div class="rw-initials">${escapeHTML(initials)}</div>`
-                        }
-
-                        <div class="rw-header-text">
-                            <h1>${name || "Your Name"}</h1>
-                            <p>PROFESSIONAL RESUME</p>
-                        </div>
-
-                    </div>
-
-                    <aside class="rw-sidebar">
-
-                        <h3>CONTACT</h3>
-
-                        ${contactHTML || "<p>Add your contact details.</p>"}
-
-                        <h3>KEY SKILLS</h3>
+                    <aside class="resume-sidebar">
 
                         ${skillsHTML}
 
+                        ${languagesHTML}
+
                     </aside>
 
-                    <main class="rw-content">
+                    <div class="resume-main-content">
 
-                        <h3>ABOUT ME</h3>
+                        ${summaryHTML}
 
-                        <p>${summary || "Add your professional summary here."}</p>
+                        ${experienceHTML}
 
-                        <h3>PROFESSIONAL EXPERIENCE</h3>
+                        ${educationHTML}
 
-                        <p>${experience || "Add your work experience here."}</p>
-
-                        <h3>EDUCATION</h3>
-
-                        <p>${education || "Add your education here."}</p>
-
-                        ${signatureData ? `
-                            <div class="rw-signature">
-                                <h3>SIGNATURE</h3>
-                                <img src="${signatureData}" alt="Signature">
-                            </div>
-                        ` : ""}
-
-                        <div class="no-print">
-                            <button
-                                class="rw-print-button"
-                                type="button"
-                                onclick="window.print()"
-                            >
-                                Print / Save PDF
-                            </button>
-                        </div>
-
-                    </main>
+                    </div>
 
                 </div>
-            `;
+
+                ${signatureHTML}
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* TEMPLATE 3 - MODERN */
+
+    else if (selectedTemplate === "modern") {
+
+        resumeHTML = `
+
+            <div class="resume-paper modern-resume">
+
+                <div class="modern-header">
+
+                    ${photoHTML}
+
+                    <div>
+
+                        <h1>${name}</h1>
+
+                        ${contactHTML}
+
+                    </div>
+
+                </div>
+
+                <div class="modern-content">
+
+                    ${summaryHTML}
+
+                    ${experienceHTML}
+
+                    ${educationHTML}
+
+                    ${skillsHTML}
+
+                    ${languagesHTML}
+
+                    ${signatureHTML}
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* TEMPLATE 4 - MINIMAL */
+
+    else if (selectedTemplate === "minimal") {
+
+        resumeHTML = `
+
+            <div class="resume-paper minimal-resume">
+
+                <div class="minimal-header">
+
+                    <h1>${name}</h1>
+
+                    ${contactHTML}
+
+                </div>
+
+                <div class="minimal-content">
+
+                    ${summaryHTML}
+
+                    ${educationHTML}
+
+                    ${experienceHTML}
+
+                    ${skillsHTML}
+
+                    ${languagesHTML}
+
+                    ${signatureHTML}
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* TEMPLATE 5 - CREATIVE */
+
+    else if (selectedTemplate === "creative") {
+
+        resumeHTML = `
+
+            <div class="resume-paper creative-resume">
+
+                <div class="creative-header">
+
+                    ${photoHTML}
+
+                    <h1>${name}</h1>
+
+                    ${contactHTML}
+
+                </div>
+
+                <div class="creative-content">
+
+                    ${summaryHTML}
+
+                    ${experienceHTML}
+
+                    ${educationHTML}
+
+                    ${skillsHTML}
+
+                    ${languagesHTML}
+
+                    ${signatureHTML}
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    else {
+
+        alert("Please select a resume template.");
+
+        return;
+
+    }
+
+
+    /* SHOW PREVIEW */
+
+    const preview = document.getElementById("preview");
+
+    preview.innerHTML = `
+
+        <div class="no-print preview-actions">
+
+            <button
+                type="button"
+                class="rw-print-button"
+                onclick="window.print()"
+            >
+                Print / Save PDF
+            </button>
+
+            <button
+                type="button"
+                onclick="editResume()"
+            >
+                Edit Details
+            </button>
+
+        </div>
+
+        ${resumeHTML}
+
+    `;
+
+    preview.hidden = false;
+
+    preview.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+/* EDIT RESUME */
+
+function editResume() {
+
+    document.getElementById("preview").hidden = true;
+
+    document.getElementById("detailsForm").hidden = false;
+
+    document.getElementById("detailsForm").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================
+   AI CHATBOT
+===================================== */
+
+
+/* OPEN / CLOSE CHAT */
+
+function toggleChat() {
+
+    const chatBox = document.getElementById("chatBox");
+
+    chatBox.classList.toggle("active");
+
+}
+
+
+/* ADD CHAT MESSAGE */
+
+function addMessage(message, sender) {
+
+    const chatMessages = document.getElementById("chatMessages");
+
+    const messageDiv = document.createElement("div");
+
+    messageDiv.className =
+        sender === "user"
+            ? "message user-message"
+            : "message bot-message";
+
+    messageDiv.textContent = message;
+
+    chatMessages.appendChild(messageDiv);
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+}
+
+
+/* SEND MESSAGE */
+
+async function sendMessage() {
+
+    const input = document.getElementById("chatInput");
+
+    const message = input.value.trim();
+
+    if (!message) {
+        return;
+    }
+
+    addMessage(message, "user");
+
+    input.value = "";
+
+    addMessage("Typing...", "bot");
+
+    const chatMessages = document.getElementById("chatMessages");
+
+    try {
+
+        const response = await fetch("/api/chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message
+            })
+
+        });
+
+
+        const data = await response.json();
+
+        /* REMOVE TYPING MESSAGE */
+
+        const lastMessage = chatMessages.lastElementChild;
+
+        if (
+            lastMessage &&
+            lastMessage.textContent === "Typing..."
+        ) {
+            lastMessage.remove();
         }
 
-        function toggleChat() {
 
-            const box = document.getElementById("chatBox");
-
-            if (!box) return;
-
-            box.style.display =
-                box.style.display === "block" ? "none" : "block";
+        if (!response.ok) {
+            throw new Error("Chat request failed");
         }
 
-        function addMessage(text, className) {
 
-            const messages = document.getElementById("chatMessages");
+        const reply =
+            data.reply ||
+            data.response ||
+            data.message ||
+            "Sorry! I could not understand that. Please try again.";
 
-            if (!messages) return;
+        addMessage(reply, "bot");
 
-            const message = document.createElement("div");
+    }
 
-            message.className = "message " + className;
-            message.textContent = String(text || "");
+    catch (error) {
 
-            messages.appendChild(message);
+        const lastMessage = chatMessages.lastElementChild;
 
-            messages.scrollTop = messages.scrollHeight;
+        if (
+            lastMessage &&
+            lastMessage.textContent === "Typing..."
+        ) {
+            lastMessage.remove();
         }
 
-        async function sendMessage() {
+        addMessage(
+            "Sorry! AI is temporarily unavailable. Please try again.",
+            "bot"
+        );
 
-            const input = document.getElementById("chatInput");
+        console.error("Chatbot Error:", error);
 
-            if (!input) return;
+    }
 
-            const question = input.value.trim();
+}
 
-            if (!question) return;
 
-            addMessage(question, "user-message");
+/* END OF JAVASCRIPT */
 
-            input.value = "";
-
-            const answer = await getAIResponse(question);
-
-            addMessage(answer, "bot-message");
-        }
-
-        async function getAIResponse(question) {
-
-            try {
-
-                const response = await fetch("/api/chat", {
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify({
-                        question: question
-                    })
-                });
-
-                let data;
-
-                try {
-                    data = await response.json();
-                } catch (parseError) {
-                    throw new Error("The server returned an invalid response.");
-                }
-
-                if (!response.ok) {
-                    throw new Error(data.message || "AI request failed.");
-                }
-
-                return data.answer ||
-                    "I could not generate a response. Please try again.";
-
-            } catch (error) {
-
-                console.error("Chatbot Error:", error);
-
-                return "Sorry! AI is temporarily unavailable. Please try again.";
-            }
-        }
-
-    </script>
+</script>
 
 </body>
 </html>
